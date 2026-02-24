@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Customized ArcGIS Web Map</title>
+
+  <!-- ArcGIS JS CSS -->
+  <link rel="stylesheet" href="https://js.arcgis.com/4.30/esri/themes/light/main.css" />
+
+  <style>
+    html, body, #viewDiv {
+      margin: 0;
+      padding: 20;
+      height: 100%;
+      width: 100%;
+    }
+    .panel {
+      padding: 10px;
+    }
+  </style>
+
+  <!-- ArcGIS JS -->
+  <script src="https://js.arcgis.com/4.30/"></script>
+</head>
+
+<body>
+  <div id="viewDiv"></div>
+
+  <script>
+    require([
+      "esri/WebMap",
+      "esri/views/MapView",
+      "esri/widgets/Home",
+      "esri/widgets/Sketch",
+      "esri/widgets/Search",
+      "esri/widgets/ScaleBar",
+      "esri/widgets/Measurement",
+      "esri/layers/GraphicsLayer"
+    ], function (
+      WebMap,
+      MapView,
+      Home,
+      Sketch,
+      Search,
+      ScaleBar,
+      Measurement,
+      GraphicsLayer
+    ) {
+
+      // 1️⃣ WebMap (2 marks)
+      const webmap = new WebMap({
+        portalItem: {
+          id: "47a8abda5348496684bf115804c67a3d" // Replace with student’s own WebMap ID
+        }
+      });
+
+      const view = new MapView({
+        container: "viewDiv",
+        map: webmap
+      });
+
+      // 2️⃣ Home Widget (part of 5 marks)
+      const homeWidget = new Home({ view: view });
+      view.ui.add(homeWidget, "top-left");
+
+      // Graphics layer for sketch
+      const sketchLayer = new GraphicsLayer();
+      webmap.add(sketchLayer);
+
+      // 2️⃣ Sketch Widget (part of 5 marks)
+      const sketch = new Sketch({
+        view: view,
+        layer: sketchLayer,
+        creationMode: "update"
+      });
+      view.ui.add(sketch, "top-right");
+
+      // 3️⃣ Additional Widget #1 – Search
+      const searchWidget = new Search({
+        view: view
+      });
+      view.ui.add(searchWidget, {
+        position: "top-left",
+        index: 1
+      });
+
+      // 3️⃣ Additional Widget #2 – ScaleBar
+      const scaleBar = new ScaleBar({
+        view: view,
+        unit: "metric"
+      });
+      view.ui.add(scaleBar, {
+        position: "bottom-left"
+      });
+
+      // 3️⃣ Additional Widget #3 – Measurement
+      const measurement = new Measurement({
+        view: view
+      });
+      view.ui.add(measurement, "bottom-right");
+
+    });
+  </script>
+</body>
+</html>
